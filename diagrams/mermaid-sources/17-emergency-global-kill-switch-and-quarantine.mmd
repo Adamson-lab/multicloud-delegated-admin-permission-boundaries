@@ -1,0 +1,19 @@
+%% Title: 60-Second CISO Global Compromise Quarantine & Principal Isolation Protocol
+%% Scope: Enables the SOC to isolate a compromised BU administrator or hijacked CI/CD runner across AWS, Azure, and GCP simultaneously in under 60 seconds.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant SOC as SOC Incident Commander
+    participant DAPB as DAPB Quarantine Controller
+    participant AWS as AWS Organizations / STS
+    participant Azure as Entra ID / Azure RBAC
+    participant GCP as GCP IAM / Resource Manager
+
+    SOC->>DAPB: Execute `dapb quarantine --principal CompromisedAdmin@corp.io`
+    par Tri-Cloud Simultaneous Revocation
+        DAPB->>AWS: Attach Deny-All Quarantine Boundary + RevokeActiveSessions
+        DAPB->>Azure: Revoke Entra Refresh Tokens + Activate Deny Assignment
+        DAPB->>GCP: Bind Deny-All Principal Access Boundary + Revoke OAuth
+    end
+    AWS & Azure & GCP-->>DAPB: All Active Sessions Terminated Across 3 Clouds (11.4s)
+    DAPB-->>SOC: Forensic Merkle Quarantine Certificate Issued

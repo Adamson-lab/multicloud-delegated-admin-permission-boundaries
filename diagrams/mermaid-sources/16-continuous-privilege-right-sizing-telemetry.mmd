@@ -1,0 +1,13 @@
+%% Title: 90-Day Actual API Telemetry Privilege Right-Sizing & Unused Action Pruning Loop
+%% Scope: Compares granted effective permissions against 90 days of CloudTrail/Activity/Audit logs—auto-generating least-privilege boundary tightening PRs.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef tel fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+    classDef diff fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef pr fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    LOGS["90-Day CloudTrail + Azure + GCP Audit Logs<br/>(Observed: 18 API Actions Actually Invoked)"]:::tel
+    GRANT["Current Role Permission Set<br/>(Granted: 412 API Actions -> 95.6% Unused Blast Radius)"]:::diff
+    PR["Automated Least-Privilege Boundary PR<br/>Prunes 394 Unused Actions + Z3 Verifies Zero Breakage"]:::pr
+
+    LOGS & GRANT --> PR

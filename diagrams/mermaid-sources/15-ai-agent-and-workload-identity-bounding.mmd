@@ -1,0 +1,13 @@
+%% Title: Autonomous AI Agent & MCP Tool-Execution Permission Boundary Sandbox
+%% Scope: Caps autonomous LLM agents and CI/CD bots with non-delegable execution boundaries so prompt injection can never escalate cloud IAM privileges.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef ag fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef pb fill:#450a0a,stroke:#f87171,stroke-width:3px,color:#fef2f2
+    classDef act fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    AGENT["Autonomous AI Ops / Coding Agent<br/>(Potentially Exposed to Prompt Injection)"]:::ag
+    BOUND["Non-Overridable AI Agent Boundary<br/>1. Read-Only Observability + PR Creation Only<br/>2. Explicit Deny: iam:*, kms:Decrypt, s3:DeleteBucket<br/>3. Max Spend Cap & 15m OIDC Token TTL"]:::pb
+    SAFE["Bounded Tool Execution<br/>Even Under 100% Prompt Hijack,<br/>Zero Destructive Cloud API Calls Succeed"]:::act
+
+    AGENT --> BOUND --> SAFE

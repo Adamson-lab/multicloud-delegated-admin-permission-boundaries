@@ -1,0 +1,27 @@
+%% Title: C4 Level 1: System Context — Federated Delegated Administration & Boundary Control Plane
+%% Scope: Maps C-suite governance stakeholders, BU delegated administrators, IdP federation claims, and multi-cloud policy enforcement points.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef exec fill:#450a0a,stroke:#f87171,stroke-width:2px,color:#fef2f2
+    classDef sys fill:#18181b,stroke:#fbbf24,stroke-width:3px,color:#fffbeb
+    classDef bu fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+    classDef ext fill:#27272a,stroke:#a1a1aa,stroke-width:2px,color:#f4f4f5
+
+    CISO["CISO & Enterprise IAM Architects<br/>(Author Global Permission Ceilings)"]:::exec
+    BU_ENG["BU DevSecOps & App Admins<br/>(Self-Service Role & Service Provisioning)"]:::bu
+    REG["SOX 404, PCI-DSS v4 & FedRAMP Auditors<br/>(Inspect Effective Privilege Proofs)"]:::exec
+
+    DAPB["Delegated Administration & Permission<br/>Boundary Control Plane (DAPB)<br/>[Go + Python + Z3 SMT + OPA Rego]"]:::sys
+
+    IDP["Entra ID / Okta Corporate IdP<br/>(Injects SAML/OIDC ABAC Session Tags)"]:::ext
+    AWS["AWS Organizations<br/>(IAM Permission Boundaries + SCPs)"]:::ext
+    AZ["Azure Management Groups<br/>(Custom RBAC + Deny Assignments + ABAC)"]:::ext
+    GCP["GCP Resource Hierarchy<br/>(Principal Access Boundaries + IAM Deny)"]:::ext
+
+    CISO -->|"1. Define Global Guardrail Ceilings"| DAPB
+    BU_ENG -->|"2. Request Self-Service Role / JIT Elevation"| DAPB
+    IDP -->|"3. Assert Department, Clearance & Tenant Claims"| DAPB
+    DAPB -->|"4a. Enforce Boundary + SCP Ceiling"| AWS
+    DAPB -->|"4b. Enforce Deny Assignment + ABAC"| AZ
+    DAPB -->|"4c. Enforce PAB + PAM JIT Grant"| GCP
+    REG -->|"5. Audit Zero-Escalation Merkle Receipts"| DAPB

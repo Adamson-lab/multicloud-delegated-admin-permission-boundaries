@@ -1,0 +1,17 @@
+%% Title: Attribute-Based Access Control (ABAC) Dynamic Session-Tag Tenant Isolation
+%% Scope: Eliminates role explosion (10,000+ static IAM policies) by dynamically matching IdP SAML/OIDC session tags against cloud resource tags at runtime.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef idp fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+    classDef sts fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef res fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+
+    OKTA["Entra ID / Okta Corporate Directory<br/>User Claims: BU=RetailBanking | Env=Prod | Clearance=L3"]:::idp
+    STS["Cloud STS / Federated Token Exchange<br/>Mints Temporary Credential with Immutable PrincipalTags"]:::sts
+
+    RES_OK["Target Resource: s3://retail-ledger-prod<br/>ResourceTag: BU=RetailBanking | Env=Prod<br/>Decision: ALLOW (Attribute Match)"]:::res
+    RES_NO["Target Resource: s3://capital-markets-prod<br/>ResourceTag: BU=CapitalMarkets | Env=Prod<br/>Decision: DENY (Cross-Tenant Mismatch)"]:::res
+
+    OKTA -->|"Signed OIDC Assertion"| STS
+    STS -->|"PrincipalTag.BU == ResourceTag.BU"| RES_OK
+    STS -.->|"PrincipalTag.BU != ResourceTag.BU"| RES_NO

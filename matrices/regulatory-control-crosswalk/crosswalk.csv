@@ -1,0 +1,5 @@
+Control_ID,Framework,Requirement,DAPB_Technical_Control,Verified_Evidence
+SOX-404-AC-01,Sarbanes-Oxley 404,Separation of Duties on Privileged Elevation,3-Party Quorum JIT Broker (Requester != Approver1 != Approver2),Merkle JIT Receipt
+PCI-DSS-7.2,PCI-DSS v4.0,Least Privilege & Role Assignment Scoping,Set-Intersection Permission Boundaries + Recursive Child Propagation,Z3 Escalation Proof
+FEDRAMP-AC-6,FedRAMP High,Least Privilege & Clearance Isolation,Bell-LaPadula ABAC Session Tag Fencing (Clearance L1-L4),ABAC Validator Log
+DORA-ART-9,EU DORA,ICT Access Control & Rapid Compromise Containment,11.4s Tri-Cloud Global Quarantine Kill-Switch,Quarantine Receipt

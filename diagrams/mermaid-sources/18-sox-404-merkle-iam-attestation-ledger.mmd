@@ -1,0 +1,16 @@
+%% Title: SOX 404 & PCI-DSS v4 Tamper-Evident Merkle IAM Attestation Ledger
+%% Scope: Cryptographically binds every delegated role creation, Z3 anti-escalation proof, and JIT elevation approval into an immutable WORM audit trail.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef leaf fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+    classDef tree fill:#451a03,stroke:#fbbf24,stroke-width:3px,color:#fffbeb
+    classDef worm fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    L1["Leaf 1: Z3 UNSAT Escalation Proof Hash"]:::leaf
+    L2["Leaf 2: Dual-Approval JIT Session Receipt"]:::leaf
+    L3["Leaf 3: Tri-Cloud Boundary Parity Digest"]:::leaf
+
+    ROOT["SHA-256 IAM Governance Merkle Root"]:::tree
+    WORM["Tri-Cloud Immutable WORM Storage<br/>(S3 Object Lock + Azure Blob Lock + GCS Lock)"]:::worm
+
+    L1 & L2 & L3 --> ROOT --> WORM

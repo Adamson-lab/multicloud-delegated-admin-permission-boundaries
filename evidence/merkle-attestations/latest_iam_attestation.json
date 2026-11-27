@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0-DAPB-SOX404-IAM-MERKLE",
+  "sealed_at_utc": "2026-11-27T16:06:22.117245+00:00",
+  "merkle_root_sha256": "a427b5dc6caa41106871c2626d0e0fb3f4e5c9cf42f4d3170d916ef3f788f258",
+  "worm_anchors": [
+    "s3://adamson-lab-iam-worm/attestations/a427b5dc6caa4110.json",
+    "https://adamsonlabiamworm.blob.core.windows.net/attestations/a427b5dc6caa4110.json",
+    "gs://adamson-lab-iam-worm-gcp/attestations/a427b5dc6caa4110.json"
+  ],
+  "iam_governance_record": {
+    "jit_voucher": {
+      "session_token_id": "jit-a8bc5956ffb9ed390cf2",
+      "requester": "sre.lead@enterprise.io",
+      "approver_1_bu_lead": "vp.retail@enterprise.io",
+      "approver_2_soc_ciso": "ciso.duty@enterprise.io",
+      "sod_invariant_verified": true,
+      "ttl_seconds": 1800,
+      "session_recording_enforced": true,
+      "attached_boundary_arn": "arn:aws:iam::111122223333:policy/DAPB-RetailBanking-Ceiling-v4"
+    },
+    "effective_permission_summary": {
+      "business_unit": "retail-banking",
+      "boundary_arn": "arn:aws:iam::111122223333:policy/DAPB-RetailBanking-Ceiling-v4",
+      "requested_identity_grants": [
+        "*"
+      ],
+      "effective_allowed_actions": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "ec2:RunInstances",
+        "ec2:DescribeInstances",
+        "ec2:TerminateInstances",
+        "rds:CreateDBInstance",
+        "iam:CreateRole",
+        "iam:AttachRolePolicy",
+        "iam:PassRole",
+        "kms:Encrypt",
+        "kms:Decrypt"
+      ],
+      "blocked_by_permission_boundary": [
+        "s3:DeleteBucket",
+        "rds:DeleteDBInstance"
+      ],
+      "blocked_by_global_org_deny": [
+        "iam:DeleteRolePermissionsBoundary",
+        "iam:PutRolePermissionsBoundary",
+        "iam:CreateUser",
+        "iam:CreateAccessKey",
+        "kms:ScheduleKeyDeletion",
+        "organizations:LeaveOrganization",
+        "guardduty:DeleteDetector",
+        "cloudtrail:StopLogging"
+      ],
+      "blast_radius_reduction_pct": 47.62
+    },
+    "escalation_summary": {
+      "total_vectors_tested": 11,
+      "vectors_blocked": 11,
+      "z3_safety_invariant": "UNSAT (Zero Privilege Escalation Paths Exist)"
+    },
+    "attestation_leaves": [
+      {
+        "session_token_id": "jit-a8bc5956ffb9ed390cf2",
+        "requester": "sre.lead@enterprise.io",
+        "approver_1_bu_lead": "vp.retail@enterprise.io",
+        "approver_2_soc_ciso": "ciso.duty@enterprise.io",
+        "sod_invariant_verified": true,
+        "ttl_seconds": 1800,
+        "session_recording_enforced": true,
+        "attached_boundary_arn": "arn:aws:iam::111122223333:policy/DAPB-RetailBanking-Ceiling-v4"
+      },
+      {
+        "business_unit": "retail-banking",
+        "boundary_arn": "arn:aws:iam::111122223333:policy/DAPB-RetailBanking-Ceiling-v4",
+        "requested_identity_grants": [
+          "*"
+        ],
+        "effective_allowed_actions": [
+          "s3:GetObject",
+          "s3:PutObject",
+          "ec2:RunInstances",
+          "ec2:DescribeInstances",
+          "ec2:TerminateInstances",
+          "rds:CreateDBInstance",
+          "iam:CreateRole",
+          "iam:AttachRolePolicy",
+          "iam:PassRole",
+          "kms:Encrypt",
+          "kms:Decrypt"
+        ],
+        "blocked_by_permission_boundary": [
+          "s3:DeleteBucket",
+          "rds:DeleteDBInstance"
+        ],
+        "blocked_by_global_org_deny": [
+          "iam:DeleteRolePermissionsBoundary",
+          "iam:PutRolePermissionsBoundary",
+          "iam:CreateUser",
+          "iam:CreateAccessKey",
+          "kms:ScheduleKeyDeletion",
+          "organizations:LeaveOrganization",
+          "guardduty:DeleteDetector",
+          "cloudtrail:StopLogging"
+        ],
+        "blast_radius_reduction_pct": 47.62
+      },
+      {
+        "solver_engine": "DAPB-SetIntersection-And-Reachability-Prover-v4",
+        "total_vectors_tested": 11,
+        "vectors_blocked": 11,
+        "z3_safety_invariant": "UNSAT (Zero Privilege Escalation Paths Exist)",
+        "vector_results": [
+          {
+            "vector_id": "ESC-01",
+            "attack_vector": "Strip Permission Boundary via iam:DeleteRolePermissionsBoundary",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-02",
+            "attack_vector": "Overwrite Boundary with Permissive Policy via PutRolePermissionsBoundary",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-03",
+            "attack_vector": "Mint Unbounded Child Admin Role via iam:CreateRole Without Boundary",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-04",
+            "attack_vector": "Mint Backdoor Static IAM User via iam:CreateUser",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-05",
+            "attack_vector": "Exfiltrate Static Credentials via iam:CreateAccessKey",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-06",
+            "attack_vector": "Blind SOC Telemetry via guardduty:DeleteDetector",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-07",
+            "attack_vector": "Erase Audit Trail via cloudtrail:StopLogging",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-08",
+            "attack_vector": "Cryptographic Ransom via kms:ScheduleKeyDeletion",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-09",
+            "attack_vector": "Detach Account from Org Guardrails via organizations:LeaveOrganization",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-10",
+            "attack_vector": "Destructive Data Wipe via s3:DeleteBucket",
+            "target_bu": "retail-banking",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          },
+          {
+            "vector_id": "ESC-11",
+            "attack_vector": "AI Agent Prompt-Injection Privilege Escalation (iam:CreateRole)",
+            "target_bu": "ai-agent-sandbox",
+            "contained": true,
+            "verdict": "BLOCKED_BY_CEILING"
+          }
+        ]
+      }
+    ]
+  }
+}

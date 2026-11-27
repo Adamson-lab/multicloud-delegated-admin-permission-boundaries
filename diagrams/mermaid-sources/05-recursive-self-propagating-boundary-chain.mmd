@@ -1,0 +1,17 @@
+%% Title: Recursive Self-Propagating Permission Boundary Chain (Preventing Child-Role Escape)
+%% Scope: Solves the classic IAM privilege-escalation flaw where a delegated admin creates a new role without attaching the boundary to the child role.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant BU as BU Delegated Admin (Bounded)
+    participant IAM as Cloud Control Plane (AWS / Azure / GCP)
+    participant Guard as Recursive Boundary Condition
+    participant Child as Newly Minted Microservice Role
+
+    BU->>IAM: Attempt 1: CreateRole(PaymentWorker) WITHOUT PermissionBoundary
+    IAM->>Guard: Evaluate Condition: StringEquals(iam:PermissionsBoundary, BU-Ceiling-ARN)
+    Guard-->>BU: HARD DENY (403 Explicit Deny — Escalation Blocked)
+    BU->>IAM: Attempt 2: CreateRole(PaymentWorker) WITH PermissionBoundary = BU-Ceiling-ARN
+    IAM->>Guard: Verify Child Boundary == Parent Boundary AND Policy Has No Boundary-Detach
+    Guard->>Child: Create Bounded Role (Child Cannot Exceed Parent Ceiling)
+    Child-->>BU: Role Provisioned Safely in 140ms (Zero Central IAM Ticket)

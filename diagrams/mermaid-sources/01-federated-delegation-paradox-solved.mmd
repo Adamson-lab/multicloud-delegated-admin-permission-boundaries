@@ -1,0 +1,19 @@
+%% Title: The Fortune 500 IAM Paradox Solved: Business Unit Speed vs. Zero-Trust Central Guardrails
+%% Scope: Eliminates the 19-day central IAM ticket queue by empowering BU Platform Admins to mint roles freely inside mathematically bounded sandboxes.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef central fill:#450a0a,stroke:#f87171,stroke-width:3px,color:#fef2f2
+    classDef calc fill:#451a03,stroke:#fbbf24,stroke-width:3px,color:#fffbeb
+    classDef bu fill:#042f2e,stroke:#2dd4bf,stroke-width:3px,color:#f0fdfa
+    classDef audit fill:#18181b,stroke:#e4e4e7,stroke-width:3px,color:#fafafa
+
+    ROOT["1. Central Security & CISO Root<br/>Publishes Immutable Permission Boundaries,<br/>AWS SCPs, Azure Deny & GCP PABs"]:::central
+    BU_ADM["2. Delegated BU Platform Admin<br/>Self-Service Creates IAM Roles & Policies<br/>for 400+ Microservices (0 Tickets)"]:::bu
+    INTER["3. Mathematical Set-Intersection Engine<br/>EffectiveAccess = IdentityPolicy<br/>INTERSECT PermissionBoundary INTERSECT SCP"]:::calc
+    GUARD["4. Anti-Escalation Ceiling<br/>Cannot Detach Boundary, Create Unbounded<br/>Admins, or Cross Tenant ABAC Tags"]:::central
+    PROOF["5. Continuous Z3 & Merkle Attestation<br/>Every Effective Permission Mathematically<br/>Proven & Sealed for SOX 404 / DORA"]:::audit
+
+    ROOT -->|"Sets Ceiling (Max Privilege)"| INTER
+    BU_ADM -->|"Mints Local Roles (Zero Wait)"| INTER
+    INTER -->|"Caps Privilege Atomically"| GUARD
+    GUARD -->|"Cryptographic Proof"| PROOF

@@ -1,0 +1,13 @@
+%% Title: M&A Acquisition & New Business Unit Day-1 Onboarding Factory (Under 15 Minutes)
+%% Scope: Onboards an acquired fintech or new enterprise division into isolated multi-cloud accounts with pre-wired permission boundaries in 15 minutes.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef in fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+    classDef fac fill:#451a03,stroke:#fbbf24,stroke-width:3px,color:#fffbeb
+    classDef out fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    REQ["M&A Onboarding Manifest<br/>BU: AcquiredPayCo | Tier: PCI-Regulated | Clouds: AWS+Azure+GCP"]:::in
+    FAC["Delegated IAM Vending Factory<br/>1. Creates AWS OU + Azure MG + GCP Folder<br/>2. Compiles & Attaches Tier-1 PCI Permission Boundaries<br/>3. Maps Acquired IdP Groups to ABAC Tenant Tags"]:::fac
+    LIVE["Day-1 Ready Multi-Cloud Landing Zone<br/>BU Admins Have Full Local Autonomy;<br/>Zero Cross-Contamination with Parent Bank"]:::out
+
+    REQ --> FAC --> LIVE

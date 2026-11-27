@@ -1,0 +1,17 @@
+%% Title: Cross-Account 'Confused Deputy' & Third-Party SaaS Role Trust Firewall
+%% Scope: Blocks malicious third-party SaaS vendors or peer business units from hijacking cross-account roles by enforcing `aws:SourceArn` and `sts:ExternalId` invariants.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef ext fill:#450a0a,stroke:#f87171,stroke-width:2px,color:#fef2f2
+    classDef chk fill:#451a03,stroke:#fbbf24,stroke-width:3px,color:#fffbeb
+    classDef ok fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    SAAS["Third-Party SaaS / Vendor Principal<br/>Attempts Cross-Account AssumeRole"]:::ext
+    GATE{"Trust Policy Firewall:<br/>1. Valid Cryptographic ExternalId?<br/>2. Exact SourceAccount & SourceArn?<br/>3. Read-Only Permission Boundary?"}:::chk
+
+    ALLOW["Scoped Read-Only Session Granted<br/>(Cannot Write, Escalate, or Exfiltrate KMS)"]:::ok
+    BLOCK["Confused Deputy Attack Blocked<br/>(Logged to SIEM Threat Feed)"]:::ext
+
+    SAAS --> GATE
+    GATE -->|"All 3 Invariants True"| ALLOW
+    GATE -->|"Any Check Fails"| BLOCK

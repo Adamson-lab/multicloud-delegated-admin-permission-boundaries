@@ -1,0 +1,19 @@
+%% Title: Formal Z3 SMT Solver & Graph Reachability Engine for Privilege Escalation Detection
+%% Scope: Analyzes multi-step toxic combinations (`iam:PassRole` + `lambda:CreateFunction` + `sts:AssumeRole`) before any policy merges into production.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef ing fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+    classDef gr fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef smt fill:#450a0a,stroke:#f87171,stroke-width:3px,color:#fef2f2
+    classDef out fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    POL["Proposed BU IAM Policy + Trust Relationships"]:::ing
+    GRAPH["Directed Privilege Graph Builder<br/>Nodes: Principals, Roles, KMS Keys, Compute<br/>Edges: AssumeRole, PassRole, UpdateFunctionCode"]:::gr
+    Z3["Z3 SMT Theorem Prover<br/>Query: Exists Path(BU_Developer -> OrgAdmin)?"]:::smt
+
+    SAT["SAT (Escalation Path Found):<br/>Block PR + Print Exact 3-Hop Attack Chain"]:::smt
+    UNSAT["UNSAT (Mathematically Proven Safe):<br/>Sign Policy & Deploy Across Clouds"]:::out
+
+    POL --> GRAPH --> Z3
+    Z3 -->|"Path Exists"| SAT
+    Z3 -->|"No Path Exists"| UNSAT

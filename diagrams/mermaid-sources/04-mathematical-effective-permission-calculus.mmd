@@ -1,0 +1,16 @@
+%% Title: Mathematical Effective-Permission Set-Intersection Calculus (Zero-Trust Ceiling)
+%% Scope: Visualizes why a BU Admin granting `AdministratorAccess` (`*:*`) inside an identity policy still results in strictly bounded effective permissions.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef u1 fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+    classDef u2 fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef u3 fill:#450a0a,stroke:#f87171,stroke-width:2px,color:#fef2f2
+    classDef out fill:#18181b,stroke:#34d399,stroke-width:3px,color:#ecfdf5
+
+    ID_POL["Set A: Identity Policy (Created by BU Admin)<br/>Grants: s3:*, ec2:*, iam:*, kms:* (Broad Developer Request)"]:::u1
+    PB_POL["Set B: Permission Boundary (Locked by CISO)<br/>Permits: s3:*, ec2:*, iam:CreateRole (With Boundary)"]:::u2
+    SCP_POL["Set C: Org SCP / Azure Deny / GCP PAB<br/>Denies: Leaving Regulated Regions + Disabling GuardDuty"]:::u3
+
+    EFF["EFFECTIVE PERMISSION = (Set A INTERSECT Set B) MINUS Set C<br/>Result: s3:* + ec2:* in eu-central-1 ONLY;<br/>iam:CreateRole ONLY if child role inherits Set B!"]:::out
+
+    ID_POL & PB_POL & SCP_POL --> EFF

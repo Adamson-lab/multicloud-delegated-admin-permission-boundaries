@@ -1,0 +1,20 @@
+%% Title: Federal & Parastatal Clearance-Level Boundary Fencing (Unclassified vs. Secret / Sovereign)
+%% Scope: Enforces cryptographic clearance labels (`Clearance=L1..L4`) across federated principals and cloud enclaves so lower-clearance admins cannot inspect classified workloads.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef l4 fill:#450a0a,stroke:#f87171,stroke-width:3px,color:#fef2f2
+    classDef l2 fill:#042f2e,stroke:#2dd4bf,stroke-width:3px,color:#f0fdfa
+
+    subgraph SOV_L4["CLEARANCE LEVEL 4: SOVEREIGN / MISSION-CRITICAL ENCLAVE"]
+        P4["L4 Cleared Principal (Hardware FIDO2 + PIV)"]:::l4
+        R4["Sovereign Core Ledger & Defense Workloads"]:::l4
+        P4 -->|"Allowed (Clearance >= L4)"| R4
+    end
+
+    subgraph GEN_L2["CLEARANCE LEVEL 2: COMMERCIAL / STANDARD ENTERPRISE"]
+        P2["L2 Commercial BU Admin"]:::l2
+        R2["Standard Public-Facing Digital Services"]:::l2
+        P2 -->|"Allowed (Clearance >= L2)"| R2
+    end
+
+    P2 -.->|"HARD BELL-LAPADULA BOUNDARY DENY (Insufficient Clearance)"| R4

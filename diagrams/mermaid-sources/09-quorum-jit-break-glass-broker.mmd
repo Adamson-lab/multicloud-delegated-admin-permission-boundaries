@@ -1,0 +1,18 @@
+%% Title: Zero-Standing-Privilege (ZSP) Quorum JIT & Break-Glass Elevation Protocol
+%% Scope: Ensures zero human engineers hold standing production admin rights; emergency elevation requires dual cryptographic approval and auto-expires in 30 minutes.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant Eng as On-Call SRE Engineer (Zero Standing Priv)
+    participant Broker as Quorum JIT Elevation Broker
+    participant App1 as Approver 1: BU Engineering Lead
+    participant App2 as Approver 2: SOC / CISO Duty Officer
+    participant Cloud as AWS STS / Azure PIM / GCP PAM
+
+    Eng->>Broker: Request Emergency Prod Elevation (Ticket #INC-9921, TTL: 30m)
+    Broker->>App1: Push WebAuthn / FIDO2 Approval Challenge
+    Broker->>App2: Push WebAuthn / FIDO2 Dual-Control Challenge
+    App1-->>Broker: Cryptographic Signature 1 Verified
+    App2-->>Broker: Cryptographic Signature 2 Verified (SoD: Eng != App1 != App2)
+    Broker->>Cloud: Mint Scoped Ephemeral Role Session (Max TTL = 1800s)
+    Cloud-->>Eng: Temporary Credentials Issued + Full Session Recording Active

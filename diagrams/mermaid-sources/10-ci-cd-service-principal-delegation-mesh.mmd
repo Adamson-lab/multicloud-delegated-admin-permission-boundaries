@@ -1,0 +1,17 @@
+%% Title: Keyless OIDC CI/CD Pipeline Delegation Mesh (GitHub Actions / GitLab -> Multi-Cloud)
+%% Scope: Binds repository-level OIDC subject claims (`repo:Adamson-lab/*:ref:refs/heads/main`) to strictly bounded deployment roles with zero long-lived secrets.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef git fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+    classDef oidc fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef cld fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    GHA["GitHub Actions / GitLab Runner<br/>Signed JWT: sub=repo:org/payments:env:prod"]:::git
+    FED["Cloud OIDC Trust Federation<br/>Validates Issuer, Audience & Branch Claim"]:::oidc
+
+    ROLE_AWS["AWS Bounded Deploy Role<br/>(Capped by BU Permission Boundary)"]:::cld
+    ROLE_AZ["Azure Managed Identity<br/>(Capped by ResourceGroup Deny Assignment)"]:::cld
+    ROLE_GCP["GCP Workload Identity Pool<br/>(Capped by Principal Access Boundary)"]:::cld
+
+    GHA -->|"Short-Lived OIDC Token (5m)"| FED
+    FED --> ROLE_AWS & ROLE_AZ & ROLE_GCP

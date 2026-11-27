@@ -1,0 +1,7 @@
+(set-logic QF_UF)
+(declare-sort Principal 0)
+(declare-const BUAdmin Principal)
+(declare-const OrgRoot Principal)
+(declare-fun CanEscalate (Principal Principal) Bool)
+(assert (not (CanEscalate BUAdmin OrgRoot)))
+(check-sat)

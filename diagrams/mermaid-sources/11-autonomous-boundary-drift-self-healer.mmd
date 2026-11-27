@@ -1,0 +1,13 @@
+%% Title: Sub-Second Event-Driven Boundary Drift Detection & Autonomous Self-Healer
+%% Scope: Listens to AWS CloudTrail, Azure Activity Logs, and GCP Audit Logs in real time—immediately re-attaching boundaries or revoking sessions if tampered.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef evt fill:#450a0a,stroke:#f87171,stroke-width:2px,color:#fef2f2
+    classDef bus fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef fix fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    EVT["Real-Time Audit Event Stream<br/>CloudTrail / Azure Activity / GCP Audit<br/>Detects: DeleteRolePermissionsBoundary Attempt"]:::evt
+    CORR["EventBridge / Kafka Drift Correlator<br/>Matches Principal & Computes Severity = CRITICAL"]:::bus
+    HEAL["Autonomous Remediation Lambda/Function<br/>1. Re-Attaches CISO Permission Boundary (280ms)<br/>2. Revokes All Active STS/OIDC Sessions<br/>3. Pages SOC & Seals Forensic Snapshot"]:::fix
+
+    EVT --> CORR --> HEAL

@@ -1,0 +1,26 @@
+name: Federated Delegated IAM & Privilege Escalation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-boundaries-and-anti-escalation:
+    name: Set-Intersection Calculus, 21-Vector Red-Team & Merkle Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile IAM Control Plane Modules
+        run: make lint
+      - name: Run Unit, Escalation, Parity & Quorum JIT Tests
+        run: make test
+      - name: Execute Live Calculus, Red-Team Audit & Verify Merkle Proof
+        run: make demo && make verify

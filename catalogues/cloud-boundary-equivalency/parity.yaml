@@ -1,0 +1,13 @@
+delegated_boundary_parity:
+  - control: Maximum Privilege Ceiling for BU Admins
+    aws: IAM Permissions Boundary Policy
+    azure: Azure Deployment Stack / Blueprint Deny Assignment
+    gcp: GCP Principal Access Boundary (PAB)
+  - control: Organization-Wide Non-Overridable Prohibitions
+    aws: AWS Organizations Service Control Policy (SCP)
+    azure: Management Group Azure Policy Deny Initiative
+    gcp: GCP Organization Policy + IAM Deny Policy v2
+  - control: Zero Standing Privilege (ZSP) Elevation
+    aws: AWS IAM Identity Center / Custom STS Quorum Broker
+    azure: Microsoft Entra Privileged Identity Management (PIM)
+    gcp: GCP Privileged Access Manager (PAM)

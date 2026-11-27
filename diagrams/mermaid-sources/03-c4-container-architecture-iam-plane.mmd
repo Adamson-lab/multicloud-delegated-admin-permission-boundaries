@@ -1,0 +1,21 @@
+%% Title: C4 Level 2: Container Architecture — Policy Compiler, Z3 Solver & JIT Elevation Broker
+%% Scope: Details internal containerized services translating canonical Rego rules into native cloud boundaries and verifying zero privilege escalation.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef comp fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef z3 fill:#450a0a,stroke:#f87171,stroke-width:2px,color:#fef2f2
+    classDef jit fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+    classDef db fill:#18181b,stroke:#e4e4e7,stroke-width:2px,color:#fafafa
+
+    COMP["1:1 Boundary Policy Compiler<br/>(Go Transpiler: Rego -> AWS/Azure/GCP)"]:::comp
+    Z3["Z3 SMT Privilege Escalation Solver<br/>(Mathematical Reachability & Path Prover)"]:::z3
+    EFF["Effective Access Set-Intersection Engine<br/>(Computes Exact Allowed Action Vector)"]:::comp
+    JIT["Quorum JIT Break-Glass Broker<br/>(Dual-Approval Cryptographic Token Minter)"]:::jit
+    DRIFT["Autonomous Boundary Drift Healer<br/>(Detects & Re-Attaches Stripped Ceilings)"]:::jit
+    LEDGER[("Merkle IAM Attestation Ledger<br/>(Tri-Cloud WORM Immutable Store)")]:::db
+
+    COMP -->|"Candidate Cloud Policies"| Z3
+    Z3 -->|"Proven Escalation-Free"| EFF
+    EFF -->|"Scoped Runtime Grants"| JIT
+    DRIFT -->|"Continuous Reconciliation"| EFF
+    Z3 & JIT & DRIFT -->|"Append Signed Proof"| LEDGER

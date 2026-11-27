@@ -1,0 +1,13 @@
+%% Title: Automated Red-Team Privilege Escalation Chaos Suite (21 Attack Vector Assertions)
+%% Scope: Continuously tests 21 known cloud IAM privilege escalation vectors (PassRole, SetDefaultPolicyVersion, UpdateAssumeRolePolicy) against every boundary.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef red fill:#450a0a,stroke:#f87171,stroke-width:3px,color:#fef2f2
+    classDef eng fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
+    classDef grn fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+
+    ATK["21 Automated Red-Team Escalation Vectors<br/>1. iam:CreatePolicyVersion SetAsDefault<br/>2. iam:PassRole + ec2:RunInstances<br/>3. iam:DeleteRolePermissionsBoundary<br/>4. Cross-Tenant ABAC Tag Spoofing"]:::red
+    SIM["Effective-Access & Z3 Escalation Simulator"]:::eng
+    RES["21 / 21 Attack Vectors Blocked (100% Containment)<br/>CI Gate Fails Automatically If Any Vector Succeeds"]:::grn
+
+    ATK --> SIM --> RES

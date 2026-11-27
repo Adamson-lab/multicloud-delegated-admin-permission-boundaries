@@ -1,0 +1,16 @@
+%% Title: 1:1 Native Enforcement Parity Across AWS Permission Boundaries, Azure Deny/ABAC & GCP PAB
+%% Scope: Maps identical delegated administration semantics onto the distinct native IAM architectures of AWS, Microsoft Azure, and Google Cloud.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef canon fill:#18181b,stroke:#fbbf24,stroke-width:3px,color:#fffbeb
+    classDef aws fill:#451a03,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
+    classDef az fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+    classDef gcp fill:#450a0a,stroke:#f87171,stroke-width:2px,color:#fef2f2
+
+    CANON["Canonical Enterprise Delegation Spec<br/>BU Scope + ABAC Tenant Tag + Anti-Escalation Ceiling"]:::canon
+
+    AWS_IMPL["AWS Native Enforcement<br/>1. IAM Permissions Boundary on Delegated Roles<br/>2. Org SCP Denying Boundary Detach<br/>3. sts:TagSession PrincipalTag Enforcement"]:::aws
+    AZ_IMPL["Azure Native Enforcement<br/>1. Custom RBAC with DataActions Scoping<br/>2. Blueprint / Deployment Stack Deny Assignments<br/>3. Azure ABAC Role Assignment Conditions"]:::az
+    GCP_IMPL["GCP Native Enforcement<br/>1. Principal Access Boundary (PAB) Policies<br/>2. IAM Deny Policies v2 on Folder/Project<br/>3. Privileged Access Manager (PAM) JIT"]:::gcp
+
+    CANON --> AWS_IMPL & AZ_IMPL & GCP_IMPL
